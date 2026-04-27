@@ -1,0 +1,63 @@
+/* c:\Users\hp\Desktop\S2creation\frontend\src\index.css */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "sans-serif";
+  --color-primary: #6C63FF;
+  --color-primary-hover: #5A52D9;
+  --color-accent: #00D4FF;
+  --color-dark-bg: #0D0D1A;
+  --color-card-bg: #13132A;
+  --color-text-light: #E2E8F0;
+  --color-text-muted: #94A3B8;
+  --color-border: #2A2A4A;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: rgba(19, 19, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 42, 74, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(108, 99, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(108, 99, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Base Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
