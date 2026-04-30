@@ -50,22 +50,34 @@ const Clients = () => {
     setIsModalOpen(true);
   };
 
+  const [createdCredentials, setCreatedCredentials] = useState(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       if (editingId) {
         await api.put(`/admin/clients/${editingId}`, formData);
         toast.success('Client updated successfully');
+        setIsModalOpen(false);
+        fetchClients();
       } else {
-        await api.post('/admin/clients', formData);
-        toast.success('Client created successfully');
+        const res = await api.post('/admin/clients', formData);
+        setIsModalOpen(false);
+        fetchClients();
+        if (res.data.success) {
+          setCreatedCredentials({
+            name: formData.name,
+            email: formData.email,
+            password: res.data.generatedPassword || '(sent via email — check inbox)'
+          });
+          toast.success('Client created! Login credentials sent to their email.');
+        }
       }
-      setIsModalOpen(false);
-      fetchClients();
     } catch (error) {
       toast.error(error.response?.data?.message || 'Action failed');
     }
   };
+
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this client? This will remove all their data but keep projects intact unless manually deleted.')) {
@@ -193,6 +205,42 @@ const Clients = () => {
           </div>
         </form>
       </Modal>
+
+      {/* ── Credentials Popup ── */}
+      {createdCredentials && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)' }}>
+          <div className="glass-card rounded-2xl border border-primary/40 w-full max-w-md p-6 shadow-2xl shadow-primary/10">
+            <div className="text-center mb-5">
+              <div className="w-14 h-14 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center mx-auto mb-3 text-2xl">✓</div>
+              <h2 className="text-xl font-bold text-white">Client Account Created!</h2>
+              <p className="text-text-muted text-sm mt-1">Credentials have been emailed. You can also share them manually.</p>
+            </div>
+            <div className="bg-dark-bg rounded-xl border border-border p-4 space-y-3 text-sm">
+              <div className="flex justify-between items-center">
+                <span className="text-text-muted">Client Name</span>
+                <span className="text-white font-medium">{createdCredentials.name}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-text-muted">Email (Login)</span>
+                <span className="text-white font-mono text-xs">{createdCredentials.email}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-text-muted">Temp Password</span>
+                <span className="text-primary font-mono font-bold">{createdCredentials.password}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-text-muted">Login URL</span>
+                <span className="text-primary text-xs">{window.location.origin}/login</span>
+              </div>
+            </div>
+            <p className="text-xs text-yellow-400/80 mt-3 text-center">⚠️ Ask the client to change their password after first login.</p>
+            <button onClick={() => setCreatedCredentials(null)}
+              className="w-full mt-4 py-2.5 bg-primary hover:bg-primary/80 text-white rounded-lg font-medium transition-colors">
+              Done
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

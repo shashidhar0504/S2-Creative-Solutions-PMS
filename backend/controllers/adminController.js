@@ -65,7 +65,8 @@ exports.createClient = async (req, res, next) => {
       // Still return success but note email failed
     }
 
-    res.status(201).json({ success: true, data: { user, profile } });
+    res.status(201).json({ success: true, generatedPassword: password, data: { user, profile } });
+
   } catch (error) {
     next(error);
   }
